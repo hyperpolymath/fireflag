@@ -40,7 +40,7 @@ run = 'cargo build --release'
 run = 'cargo test'
 
 [tasks.lint]
-run = 'bun install --frozen-lockfile && bunx --no-install --bun prettier --check .'
+run = 'deno run -A --node-modules-dir=none --lock=deno.lock --frozen npm:prettier@3.10.1 --check .'
 
 [tasks.fmt]
-run = 'bun install --frozen-lockfile && bunx --no-install --bun prettier --write .'
+run = 'deno run -A --node-modules-dir=none --lock=deno.lock --frozen npm:prettier@3.10.1 --write .'

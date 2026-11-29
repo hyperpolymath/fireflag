@@ -9,6 +9,7 @@ denojs = "latest"
 pnpm = "latest"
 cargo = "latest"
 go-task = "latest"
+just = "latest"
 
 # Formatting & Linting
 shfmt = "latest"
@@ -34,10 +35,10 @@ gnu-grep = "latest"
 task = "go-task"
 
 [tasks.build]
-run = 'cargo build --release'
+run = 'just build'
 
 [tasks.test]
-run = 'cargo test'
+run = 'just test'
 
 [tasks.lint]
 run = 'deno run -A --node-modules-dir=none --lock=deno.lock --frozen npm:prettier@3.10.1 --check .'

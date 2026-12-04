@@ -2,3 +2,6 @@
 # Prettier must not reformat them.
 package.json
 pnpm-lock.yaml
+
+# Uses a URL import that Prettier cannot parse.
+.screenshots/capture-screenshots.js

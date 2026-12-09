@@ -19,9 +19,9 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
       - name: Setup Deno
-        uses: denoland/setup-deno@e95548e56dfa95d4e1a28d6f422fafe75c4c26fb # v2
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
         with:
           deno-version: v2.x
       - name: Fetch Firefox source preferences
@@ -61,7 +61,7 @@ jobs:
           fi
       - name: Create issue for new flags
         if: steps.compare.outputs.changes_detected == 'true'
-        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v7
         with:
           script: |
             const newFlags = ${{ steps.compare.outputs.new_flags }};
@@ -132,7 +132,7 @@ jobs:
         firefox-version: ['109', '115', '120', '125', 'nightly']
     steps:
       - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
       - name: Test Firefox ${{ matrix.firefox-version }}
         run: |
           # Check which flags are valid for this Firefox version
@@ -148,7 +148,7 @@ jobs:
           COUNT=$(wc -l < flags-for-${{ matrix.firefox-version }}.txt)
           echo "Firefox ${{ matrix.firefox-version }}: $COUNT compatible flags"
       - name: Upload compatibility report
-        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4
         with:
           name: compatibility-firefox-${{ matrix.firefox-version }}
           path: flags-for-${{ matrix.firefox-version }}.txt
